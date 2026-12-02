@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- УРОК 5. ОБРАЗЕЦ №2: сайт частного мастера (маникюр). Тот же скелет, что у сайта репетитора,
+     но другая ниша и палитра. Все имена, цены и контакты ниже вымышленные, это ДЕМО-страница для портфолио. -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Образец: студия маникюра</title>
+
+  <style>
+    /* ГЛАВНЫЙ ПРИЁМ УРОКА: вся палитра в одном месте.
+       Чтобы из сайта репетитора получился сайт мастера маникюра, мы поменяли только эти строки. */
+    :root {
+      --text: #3a2530;
+      --muted: #7a5b66;
+      --accent: #b5476b;       /* главный цвет: кнопки и акценты (был --green) */
+      --bg-1: #fdf6f3;
+      --bg-2: #f8e6e4;
+      --bg-3: #f3ddd8;
+      --bg-4: #fbeee9;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, sans-serif; background: var(--bg-1); color: var(--text); margin: 0; line-height: 1.6; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 40px 24px; }
+
+    nav { position: sticky; top: 0; background: var(--bg-1); border-bottom: 1px solid #ecd3cf; z-index: 10; }
+    nav .wrap { padding: 12px 24px; display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a { color: var(--accent); text-decoration: none; font-weight: bold; }
+
+    section.s1 { background: var(--bg-2); }
+    section.s2 { background: var(--bg-3); }
+    section.s3 { background: var(--bg-4); }
+    section.s4 { background: var(--bg-1); }
+
+    h1 { font-size: 36px; margin: 0 0 12px; }
+    h2 { font-size: 26px; margin: 0 0 16px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .card { background: #fff; border-radius: 16px; padding: 20px; }
+    .card h3 { font-size: 22px; margin: 0 0 6px; }
+    .card .sum { font-size: 15px; color: var(--muted); margin: 0 0 10px; }
+    .card p { margin: 0; }
+
+    /* Шаги записи: цифра в круге + текст. Использует flex, как шапка на сайте репетитора */
+    .step { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
+    .num {
+      flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+      background: var(--accent); color: #fff; font-weight: bold;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .carousel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    .slide {
+      flex: 0 0 80%; aspect-ratio: 4 / 3; scroll-snap-align: center; border-radius: 16px;
+      background: var(--img), linear-gradient(135deg, #f3c9d2, #f7e2d6);   /* без файла виден градиент */
+      background-size: cover; background-position: center;
+    }
+
+    a.button {
+      display: inline-block; background: var(--accent); color: #fff;
+      padding: 12px 20px; border-radius: 12px; text-decoration: none; font-weight: bold;
+    }
+
+    @media (max-width: 560px) { h1 { font-size: 28px; } }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a href="#services">Услуги</a>
+      <a href="#works">Работы</a>
+      <a href="#how">Как записаться</a>
+      <a href="#contact">Контакты</a>
+    </div>
+  </nav>
+
+  <section class="s1">
+    <div class="wrap">
+      <h1>[Имя мастера]: маникюр и педикюр</h1>
+      <p>Аккуратные ногти, стерильные инструменты и уютная атмосфера. Запись на удобное время.</p>
+      <a class="button" href="#contact">Записаться</a>
+    </div>
+  </section>
+
+  <section class="s2" id="services">
+    <div class="wrap">
+      <h2>Услуги и цены</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Классический маникюр</h3>
+          <div class="sum">от 0000 ₽</div>
+          <p>Уход за ногтями и кутикулой.</p>
+        </div>
+        <div class="card">
+          <h3>Маникюр с покрытием</h3>
+          <div class="sum">от 0000 ₽</div>
+          <p>Гель-лак на выбор.</p>
+        </div>
+        <div class="card">
+          <h3>Педикюр</h3>
+          <div class="sum">от 0000 ₽</div>
+          <p>Комплексный уход за стопами.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Фото работ: заменяйте имена файлов на настоящие, когда будут снимки -->
+  <section class="s3" id="works">
+    <div class="wrap">
+      <h2>Работы</h2>
+      <div class="carousel">
+        <div class="slide" style="--img: url('work1.JPG')" role="img" aria-label="Работа 1"></div>
+        <div class="slide" style="--img: url('work2.JPG')" role="img" aria-label="Работа 2"></div>
+        <div class="slide" style="--img: url('work3.JPG')" role="img" aria-label="Работа 3"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s4" id="how">
+    <div class="wrap">
+      <h2>Как записаться</h2>
+      <div class="step"><div class="num">1</div><div>Напишите мне в мессенджер и назовите желаемую услугу.</div></div>
+      <div class="step"><div class="num">2</div><div>Мы подберём свободное время.</div></div>
+      <div class="step"><div class="num">3</div><div>Приходите в студию: всё остальное сделаю я.</div></div>
+    </div>
+  </section>
+
+  <section class="s2" id="contact">
+    <div class="wrap">
+      <h2>Контакты</h2>
+      <p>Адрес: [адрес студии]. Работаю по записи.</p>
+      <a class="button" href="https://t.me/ВАШ_НИК">Записаться в Telegram</a>
+    </div>
+  </section>
+
+</body>
+</html>
